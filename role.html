@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070d">
+<meta name="robots" content="noindex,nofollow">
+<title>Christmas Werewolf — Your Role</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky"><div class="moon"></div></div>
+<main class="wrap">
+  <p class="kicker">Christmas Werewolf · 2026</p>
+  <h1>YOUR<br><span>ROLE</span></h1>
+  <section class="panel">
+    <p class="small">Enter the 6-character code from your text. Everything here is encrypted — your role lives only on your screen.</p>
+    <form id="code-form" autocomplete="off">
+      <label class="visually-hidden" for="code">Role code</label>
+      <input id="code" name="code" placeholder="XXXXXX" maxlength="10" autocapitalize="characters" spellcheck="false" required>
+      <button type="submit">Reveal my role</button>
+    </form>
+    <p class="error" id="error" role="alert"></p>
+    <div id="card" hidden>
+      <div class="role-card" id="role-card"></div>
+    </div>
+  </section>
+  <p class="small" style="margin-top:18px">Game day: Friday, Dec 25 · 2:00 PM. Night actions go to Tom by text.</p>
+  <footer><a href="./">← Back to the hub</a></footer>
+</main>
+<script>
+const BLOBS = [{"hint":"+Vg=","salt":"EvKWMSlMBbNtwkeyT+LjzA==","iv":"OHXL5FgyGlof0MZk","ct":"bKmxPynZ6q5b2EU16Yjpe5r7CpX6EooxCrNJr+W2fYB46Au/nkd8RVEZTlWUz0TIS4pEI8ErRzD9v45VZv4Vpx5OE1kl9zv3vZwMdnqD0egTYhtBBavahqMCdKDwSIHWbFXoIUAQSzOnypm8FebEIAJKNkhuRYVAOSiBGGtDK9AnUdKWD/1lSqakocF5os9DUj4Q10X8FGY8hyJJj+jaOeqcWrJyL8C5XVX9Sac8wyJRXHtliYC2BnpgKP8gHiRIcCf/FiczuP0ETg90JezB/4M6I8hvRevCp4oSep6BlbpMZDSaHbI=","tag":"1KsHthJcSeyijixLNKi30A=="},{"hint":"VkY=","salt":"eu/DieFATSnDFZrkS9EwUQ==","iv":"+USJvu87670heX1A","ct":"lU1YDM32fYJMJYAsKUAMH3DVUj4AxeFrEM79ghFs/c77thbw0Haed4MZoUddLrOqaU6zwGBEsHLrrP8dYZCXrA8FzRtVg+v4MYbqropBwmjctFpdb2ii7dTAwLtTmY3MrBOgFKg55iUPnn1FMq8Ll/PM/rjKnZiePR3o/6YS/JbArlHL4ngpFohpnz70JPhUS4KQ6KjNXR0WHzCC+jpY+Ejm84Rhrvm+/elMHvgq/K0mvrHMNO950fulVX4GPvC9u363OnMME4oinKKjjzZhqSR24IhRaNFeO81Zw6ZAHpL8ncjf9fI=","tag":"jq3oi0ZoVrxzuGU5gAtdQg=="},{"hint":"Y/Q=","salt":"FnHBhLpoOz7yzd89WDYVpg==","iv":"epS2BgYHPfgoI2XK","ct":"AWUdEx7TFNG7cYx0N50YEmvaPV2tT7bu42EfDAbbAGLyQixO0x+8RhpYqfFodvUOQ928wEaZN1pkQLudVPKShBY4ehqI34CNzakcqqoDVkw8aTMvuBdZ9BirFEUSDF3Pv1dyjFuPxPNvVslh2dGBpgzMWLBRCnOKQyvBeejlDPPfic1nDJrTsJeMdN1YO8jGq3vVusr4gMQqaQex7sNOdM2A5a3pzHAQVQF9jz1G8qQqh7uSv9EQKCFHQYLzrJv7oeUifhYWyCD4WI531r94lJZkB9R9OKmeS+YaoWA4UO5a4wqr/uKe6hU/CYl7czaTE46RLssEUpc=","tag":"kuO47W97yVFYDPtlc1/0Dg=="},{"hint":"cjI=","salt":"L6v+NhK4QQsjQTNPqgQUgw==","iv":"LYoLDz6zbuSRM+GZ","ct":"gpXAD+t18RGyS6NNRnjbopy0B+6UvlB5O8oxdv6jGrTrITSW3gg27wZPVeh4xqN31+HUxi6PCZl8COEXcYhoYsMgOTWNXufl0gbbhj+HWp15K/HlgnlWX9Wm+puIFrfN75tDp7WGFeU81W/MwGFZc5Eqrvd1/T256HfbfPepjT5Ahcv4dJVMCtMVSWL0J6U/9cDGYo2dutIEX1BOzZ8l3DoqGzX6SHWxakqtzYzgtbxChu0vAm9iK44qnW5zYwIez+gkYhGV7hxcUpMa2OH4WULQF00BFyCGAKWiUYXbHikaOj5I0KvyURjVVjID26qvVXJ4LAyiP69Ec58ORoWvBZpGXIsddwRaAQiWx+oE5YC9OTaQfYTXsvHn12G7w0Dj8Zmjl3Nq/yDIvzA7mgr8GmdyJhmJ9veg/cLQXJJ8UAvrGD4ODSDKxuBTlsrjyA==","tag":"nBrEDEactmoCiLTgyVmtug=="},{"hint":"Kks=","salt":"DfOntnrEICiYBIuu5lSzkQ==","iv":"zp3UVdw5fa0jIuas","ct":"mJUHm2HcMbQRoLgxjXH/hjZQcV1LZ44VnjhSdDjTbktvw1fz3LfTJldxyO5/P/FrF7xtTrZuTAzej2pPUCaECYOv/po6e+jVr2EUMRMXZSrjcqH+6JJJN8wkUUjqmVgLcPzDVM79hT1buwK1k8QYJ483l1OMVl+EUqybyTVK9+j+vD3B6RjM5v98g8p1qdkphroVpNBwHJjiEovi5+OYjeUAtE1UQ8o3UwSZNgVvL8AXC3IM3BGxylSJIAmAe0SXO3oVX/01IaBSXDvnZRCDD7W1QLkZpDhZF7hlt53RdQUxEsc1X2lX2Y9shJT7xQ==","tag":"aNQiwuhzaxcc2BI2xrzIPA=="},{"hint":"u8g=","salt":"Qe6nTBCXkG5HaF5Se/A9sw==","iv":"fDEByNH35Q1nFwk/","ct":"14ChjcjKlAhrrZ6vgx4DeiTX8AUf58oFpAPbVwzFxPjvwOhp2ZZfjTiRzPyYlFARaANqVDwxd1Dn0uwK7SdAl6wo4+9e0hmeqSxBJJvUYiamvfLOZUJeqRyra5FkNp7UfWEdjOSUd5hV0dWRyVdcibncZkGLLDZUvxpOQ95K/ynC6lLuHhtxg/MR+KoUIic3CTN23avzDaSgj1/jcdZ5xKsZGZyycmtXjMjBfBRdWRu18QZwGNmrVjk99YofB5suZAJPq/zmclQ8FWIyJ9XBQ0lUKdYT7GaCQsV3ImWYSfv9MjZsdw==","tag":"RRrzKkLk12U8gLCzg5EjZQ=="},{"hint":"5IE=","salt":"QagSNsPHfBk9r2YL+p16uA==","iv":"Gru5zXO2L0sfNexm","ct":"bpPZUBcQ9TwfhTmkhGcFkDG46uufHVnSXUqIBaQOQRimPi+0ttrLhFvjS0zOcNErQ0t0ct9jBlFMQPcsmwdVqEHGhnMJHHnWfX6iuPt7Mqmr8r9ZSNx+KVMyqZJIXjakfoqz/UmKqhFALPvrAGehglHZDMQlzJQWlildw+CkPhph4t/pufVk6Dv22SMrPlnUfEjlQCUVytz5qGGvWZizasaUE827hwAuaZ+P3nySB5C22unvT7g4GKna76zPF8U6MnnBHoC0GzT03/gIVM9if7SiOsAOWa2NthAvT1u5o6DTM3NUUxBHYgVXOkvWnEgnNZsZM4eJs4R9ZxCrP4Z/SFT1vRbTyIUBS7elI58cKNOR3Q8V0rUHmVZY0Pn3IZ7cA73GXCUMjopWw1C9UecKpW8qGNApFm2RMrxrxq0yOG5dWCxa9Xym5JZNgfD1iQ==","tag":"/2Sh3cxEjM0crM5bnQSzgg=="},{"hint":"Ly0=","salt":"iixCFdzVl40GQb+ridBviQ==","iv":"sC9z7fFLHJyMp/y8","ct":"Mh2Qdtes02PYd8HRK9LPUAMoqBsLciN60Z/TaukiUn6QL6889y0gsjwMYVhLdc2UBMup28gI33D+jOmWSWpS3QOFs2BWodl4ToFu/iFfjumzm4BVAtxhWPlPUCouIAvx7eJR8C37KdvjSU5TW7s1wSuzwrqys+EYIIbwXtrdxb0kTnIc5HULuEVz3R/z2vrBGV2mbyLgttxtUu6EPNXj6So+UeNFJkeRH8J2wybYXy2CzxyHeeCRZ8Xj/PDO5fMI+YA9bB7Z/1fW6XNG1oksY8RxZR/HrXNi","tag":"e+xMerJmrLEwRFl5nB6BVg=="},{"hint":"OQA=","salt":"SQqvWh5Vk0qLleTxovmURw==","iv":"9If8bsK4zih4KYfk","ct":"uEJOoD+ISNF7OKSfwZBV2kShUXZcVSHsUbpzgL4YSOKezJlSR5XfeEdQ42x0qDRnTnfasWP0luUKEHYMkWP1+gC5vTRjQ9fhw2qiq03DkDH6Buc5EH0F9Ij+BJDj6jpGkbD266yzFmndwXecrTps6i/ZOSK9zWMbNoZXInAWNIYQi+qDkPnjsk4tguU5WIfzizVVa9wYgYSSaxTlPluxn4cHlysziF5TOwq+wyTNPWdkk4o2+psv+Syp/iy8JMMCdbLWcV6nqCaosGKDsr1eQ/Nly2c5WiZF5SoWATlM0prlB9m7F6S8y6iVMMwB4En76TqYh9917zo07ovVAUblDBie4Jx0HZG1ST+dfBeIj+4ttVvdtnddVaXlYLUhIdL3f7sygzE6bP5lsEH+wj77vAZ3oEBpBeFToBhTdlHULQe8F1UDSuJY9rBZLIfLsw==","tag":"29dvKoZ0QJwqfWBt865v5w=="},{"hint":"7tc=","salt":"lExKcITiF6oGtyU16pFtSw==","iv":"eRqixK97ymPG6bxz","ct":"N2IB1D3AJuEoXAGQoQx8eSw050txTuFQwnfWfDpMwhKoheFplP6YyaDprr3zwLJ7tmHqivYgDQZw3ibTu5rjWxdbF9kSRLRR6Uiq/Morv8WalR8bfgMH+wlWuVoJAJDlPdf63Hyk3Qg2Xw/iXHyGVQK1yTXQXwD4VaBjSeo/Ihh6gpW1gdTYgEAJkHIJZG4e4iCuHNm0+zabklOAqAant2kVdIgvGkFIpbXAhzq7jB5YxzFafwXV8YzWIREzUSleSkLGa0GAvASlG6Sj3LG9ovUxhNq5x1T5HqRQNHWT2xzsm2GoPjw8soIQkNjIgc6Uqu9vJOFxrmFwEXYUK5s77gddoWlwBCUnMtqSkVypT1aisSyqyesVn5/i+kcqfogp2OEa7i5QFPY0nGNSsRu/VqJuiRgWoJ+khRRWZSfzRxBPsEkDefN3kZiLJn0YGA==","tag":"3FGmBvw7Uyk72veYXC+9JQ=="},{"hint":"1eg=","salt":"3oyh2XuEtxgBbVLGEiQkWA==","iv":"n7WGqb/QQnRDvyXS","ct":"sq8bUsZmqW3BlzzR3LbwFDGaaWIh4JYtWl5UtzdPwsIwhh2+4VTeG6A4zNMu5Al1ZSd4iVXua4K9TDA1plPO5V9/SJ3YSNv/bsejEygvNNEB+Gr3A/kZ//UeFPn7SJZdqBfNb4wjFI2ExaNIMoIbiJ8nbFGN6kyqNmgTgut1FyxddyjS0BBzRiD5qeWjG2yp9GDcA6py4xtSqb27ldFAG1k2XAhskYxqF2dXlPflaAZnntm8GieFHL9Y2I7DLnUFwpazL6ULyuu1q6420eHAK3Ut4t4nA//v7yTDrMu0MBIW8EnllA==","tag":"68eC/LbbbtP99LrApvay2w=="},{"hint":"Uzk=","salt":"P8aQ9/PSsNNnS3y6Rg5yMg==","iv":"mh9OP7yGw9dlwoNQ","ct":"+k/oIpVDiZZza0DCXKVqftv8XljzqAg1ni5wTiNcmZaTF9pS2YOHqELz7McdqzHKqmqLHQN0M95TovTaCeIddl8d55N8GcGzDXu1pXduQ2C46sw6AQJL+qn5JeHFyFxj7K0jOFVa+WMp235iPLgk1LxBjZTpt2DElUkGVyykJJqhZdg530Y2MNRR1r3ydGQv4O0yLnVMPtiAVVKsg7C9Nrk8caZsJSZlwU6MCxIHtxUyzWb5Y3Uun1QViJwAns+hhhw7hwRUFmtj/duzG0xywJhT5ysDJBg/FT7dXEQWUt1q7Ke1c3U=","tag":"7RyeqSYuwIjfnn/UvCzEUw=="},{"hint":"Lck=","salt":"+RxBKgEGb4qgHGdRyhWyRQ==","iv":"e3gUhvsIwbtknSXr","ct":"fQVY/oky/tX77ylQJguwLYvRWSgtkY+q2PfSfuFDzKfKcFwUd0TmsAUcTkIKjU7oGaJoA9eZZxKy5lCyZqWp7JHSbL0r+RlHKL8PWPTu3jTt/iL+5j3syqvXh312sJyjGI/+MAmeYbTSxaDCElNqUaSHh1rOOQk3u4/9H9XPOpQVDEjP45LL4zxSDu+0XWqxzQzh/F+x3kSfhZdOdFZGIYqaPcirq392a3Ni50NqkpulyOucwfCrI7/Jf0PXpru20zW4EU3TIPJTP08Lg6tRuFKioIk22cGrXWR5Swh+OOLHII+hgabQO/o=","tag":"TuZtNy76/g4/D8clBMENug=="},{"hint":"mBw=","salt":"oFpMHX2ew/WdCR3zLNvGWQ==","iv":"EA2fTFqVz8/4Xx7T","ct":"Cb3YRNE42SrXuZy3qLxwPLQ5NtT7Zmy1guEZJgShUMQgAiV37cJCkdjSr0iuOKRgzc43fX3cf4ewGHBece9IQDkS5KMfs85oksOgIBCczdsGB7+hG/g5QLhb16sVeuscLp8OU6yhCk2+LzDFj3rMyi5Gkg0wGvBKNrMKuwJyx4Kji5fTmqghkScH5a58vFCjFJLEMdPgtuPXTc+KcKEwNuNQ/JN9cp6W3Il32pkC7IK0Cb61Kj1Yl0HDgHlOErmoD+e7pGypVEbLiOXZBcpzUoNgi2fJ11pcvcIfM9EAlrcgBhb5SPvu3UQ=","tag":"4sJ4d03Ry7KltjXDUGmBvA=="},{"hint":"Nbw=","salt":"hpRTEKU84sVtUBg0p/0TtA==","iv":"7xxevva0nOEgOfPS","ct":"7Gg0EGF1F29p0Wr7MnbgBoRdTSzocSLj5GDHJhX3kOO8Cr92eombIZlt12WwPrAQa6NYUOcEG87b5Hz87oATC9yz+r6/WSMnE+NHojzcLTqvDmAuFqZuymcolhx+jKyjS+ZmXB8ew09ggUkERBliPWWkfIWwuk24ep12lE/yuoq/FtzYuEzp3j8onvyRcHPtc5hwi7Ys0qY4knWYiTMLo+PJCeZVPF6NoSEMtfXUUYEBVJ8mT90kh08Hn0zLWTX03Zy+r1MH8ZPyOt8Ys5VsMMeJnmncs6agp9KBk26MiEVXcFeVAQ==","tag":"W3c+Ciq1AoE2T5M4r0zV5A=="},{"hint":"vl8=","salt":"x6u8mU40avjIyODWUzSFJA==","iv":"xyDcflgyGMlXG2lt","ct":"ObxK/JSMQzsUcAnZcoozg5yY6wB4i82Ap2awH6CeupvXziFqhDOr0rppqT3cQ3WJ9X9d214JvB1tKD/P1LjJOK2CwJJ2AbnoLj90sifQSJgbEDMFRClk8bfik5czQ4GijFAXy4h5CH7eDoOvDJsI67Qec8QNFDX9g3jBraW4hA+YiavQxpBhFF2ixXKZAb554oaQD+FDOmgOTjZTTynwIoWZBXd5rb9BeZlaWr/Q/fWP6AtvCYZjp+6dcmVVQpk0cUloTySp1BlajYz8dD1+aiVCPneo0WlYoxsLd31EEXeoLk8zfx5w","tag":"/5qn0Vuq5c7ByYttbIfCRQ=="},{"hint":"8Lk=","salt":"RZKbVXiZayrT6IpZLgiXXA==","iv":"+jCK053y91NMfE2I","ct":"CojV0ksLuapPMjIMdgUC+haPXPy2ogtEXPOU/7SBmtW8xN4JL1F41B70yGEQZ9CsApXD1UdFgJcmGGltq3kCpJwajQ4ayJxjHlJrljgV5ywYSfHBkVkfB3S5BjVCjyqiOQJW74vESPmwcCIVv51LYLepOrH3bFMeUA4ZtdAyQmRjGPV5wNJMrI0uXmogRDHJr2vB1b9E2I2PPhXBy43XgpeeDhQIMjEJCK9/j9ZjVQv9/NKlwQ8OlBSdm4Q1Dp6T6mDIwflZSikng6bA13usHVUmccytrSiSq/JhCQKy6QMuBy1SrFvGSvTk1GPTPco4anU=","tag":"ishO4hD6sLZqQSHzFVstsw=="}];
+const ITER = 100000;
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function deriveKey(code, saltBytes) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: saltBytes, iterations: ITER, hash: 'SHA-256' }, base, 256);
+  return crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+}
+
+async function reveal(code) {
+  const error = document.getElementById('error');
+  const card = document.getElementById('card');
+  const cardInner = document.getElementById('role-card');
+  code = code.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (code.length < 4) { error.textContent = 'Check your code and try again.'; return; }
+  error.textContent = '';
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+    const hint = b64(digest.slice(0, 2));
+    const blob = BLOBS.find(b => b.hint === hint);
+    if (!blob) throw new Error('no match');
+    const key = await deriveKey(code, unb64(blob.salt));
+    const pt = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: unb64(blob.iv), tagLength: 128 },
+      key,
+      (() => { const ct = unb64(blob.ct), tag = unb64(blob.tag); const joined = new Uint8Array(ct.length + tag.length); joined.set(ct, 0); joined.set(tag, ct.length); return joined; })()
+    );
+    const data = JSON.parse(new TextDecoder().decode(pt));
+    let packHtml = '';
+    if (data.pack && data.pack.length) {
+      packHtml = '<p class="role-team">Your pack</p><p class="pack">' + data.pack.map(n => n.replace(/&/g,'&').replace(/</g,'<')).join(' · ') + '</p>';
+    }
+    cardInner.className = 'role-card' + (data.title.includes('WEREWOLF') ? ' wolf' : '');
+    cardInner.innerHTML =
+      '<p class="role-team">' + data.team + '</p>' +
+      '<h1>' + data.title + '</h1>' +
+      '<p>' + data.blurb + '</p>' + packHtml +
+      '<h2>Night</h2><p>' + data.night + '</p>' +
+      '<p class="small" style="margin-top:16px">Welcome, ' + data.name.replace(/&/g,'&').replace(/</g,'<') + '. Keep this page to yourself.</p>';
+    card.hidden = false;
+  } catch (e) {
+    error.textContent = 'No role found for that code. Check the text from Tom.';
+    card.hidden = true;
+  }
+}
+
+const form = document.getElementById('code-form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const code = document.getElementById('code').value;
+  location.hash = code.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  reveal(code);
+});
+if (location.hash.length > 1) {
+  const code = decodeURIComponent(location.hash.slice(1));
+  document.getElementById('code').value = code;
+  reveal(code);
+}
+</script>
+</body>
+</html>

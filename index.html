@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04060c">
+<meta name="description" content="Christmas Werewolf: The First Annual Christmas Classic — December 25, 2026.">
+<title>Christmas Werewolf — The First Annual Christmas Classic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">December 25 · 2026</p>
+    <h1 class="title"><span class="title-line">Christmas</span><span class="title-line accent">Werewolf</span></h1>
+    <p class="subtitle">The First Annual Christmas Classic</p>
+    <p class="tagline">17 players · one village · a long winter night</p>
+    <a class="cta" href="#role">Enter your role code <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<main class="page-main" id="main">
+  <div class="panels">
+    <section class="panel role-panel" id="role">
+      <p class="panel-kicker">The village is waiting</p>
+      <h2>Got a role code?</h2>
+      <p class="small">Enter the 6-character code from your text to open your role card.</p>
+      <form id="code-form" autocomplete="off">
+        <label class="visually-hidden" for="code">Role code</label>
+        <input id="code" name="code" placeholder="XXXXXX" maxlength="10" autocapitalize="characters" spellcheck="false" required>
+        <button type="submit">Reveal my role</button>
+      </form>
+      <p class="error" id="error" role="alert"></p>
+    </section>
+
+    <section class="panel schedule-panel">
+      <p class="panel-kicker">Save the date</p>
+      <h2>Game day</h2>
+      <p class="small" style="margin-bottom:4px">One game. Day and night phases — no restart.</p>
+      <ul class="timeline">
+        <li><span>Thu Dec 24 · noon</span> Roles out. Wolves get their pack chat.</li>
+        <li><span>Fri · 1:45 PM</span> Tech check.</li>
+        <li><span>Fri · 2:00–2:25 PM</span> <strong>Day 1</strong> — opening, discussion, vote.</li>
+        <li><span>Fri · 2:25–2:30 PM</span> <strong>Night 1</strong> — everyone texts Tom.</li>
+        <li><span>Fri · 2:30–2:55 PM</span> <strong>Day 2</strong> — announce, discuss, vote.</li>
+        <li><span>Fri · 2:55–3:00 PM</span> <strong>Night 2</strong> — everyone texts Tom.</li>
+        <li><span>Fri · 3:00–3:25 PM</span> <strong>Day 3</strong> — announce, discuss, vote.</li>
+        <li><span>Fri · 3:25–3:30 PM</span> <strong>Night 3</strong> — everyone texts Tom.</li>
+        <li><span>Fri · 3:30–4:00 PM</span> Break.</li>
+        <li><span>Fri · 4:00–4:25 PM</span> <strong>Day 4</strong> — if the game continues.</li>
+        <li><span>Fri · 4:25–4:30 PM</span> <strong>Night 4</strong> — everyone texts Tom.</li>
+        <li><span>Fri · 4:30–4:55 PM</span> <strong>Day 5</strong> — if needed.</li>
+        <li><span>Fri · 4:55–5:00 PM</span> <strong>Night 5</strong> — everyone texts Tom.</li>
+        <li><span>Fri · 5:00–5:25 PM</span> <strong>Day 6</strong> — if needed.</li>
+        <li><span>Fri · 5:30–6:00 PM</span> Wrap.</li>
+      </ul>
+      <p class="small">Living room + Zoom (open all afternoon). Tom is moderator. Times are targets; the moderator can stretch a day if the argument is good.</p>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <span class="footer-links">
+      <a href="rules.html" class="rules-link">How to play →</a>
+      <a href="players.html" class="rules-link">Meet the players →</a>
+    </span>
+    <span class="small">Keep your code private.</span>
+  </footer>
+</main>
+
+<script>
+  // Twinkling stars
+  (function () {
+    const sf = document.getElementById('starfield');
+    if (!sf) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const count = window.innerWidth < 700 ? 75 : 140;
+    // Keep stars off the painted moon: map its spot in hero.jpg through the CSS crop
+    const W = sf.clientWidth, H = sf.parentElement.clientHeight, skyH = sf.clientHeight;
+    const small = window.matchMedia('(max-width: 780px)').matches;
+    const ih = small ? H * 0.78 : Math.max(H, W * 1536 / 2752), iw = ih * 2752 / 1536;
+    const mx = (W - iw) * (small ? 0.83 : 0.66) + iw * 0.69;
+    const my = (H - ih) * (small ? 1 : 0.45) + ih * 0.303;
+    const overMoon = (x, y) => Math.hypot(x / 100 * W - mx, y / 100 * skyH - my) < iw * 0.112;
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * 100;
+      const y = Math.pow(Math.random(), 1.2) * 56;
+      if (overMoon(x, y)) continue;
+      const s = document.createElement('i');
+      const glint = i % 8 === 0;
+      if (glint) { s.classList.add('glint'); s.style.setProperty('--ray', (16 + Math.random() * 12).toFixed(0) + 'px'); }
+      if (i % 4 === 0 && Math.random() < 0.7) s.classList.add('gold');
+      const size = glint ? 2.6 + Math.random() * 1.2 : 1.4 + Math.random() * 1.6;
+      s.style.left = x.toFixed(2) + '%';
+      s.style.top = y.toFixed(2) + '%';
+      s.style.width = size.toFixed(1) + 'px';
+      s.style.height = size.toFixed(1) + 'px';
+      s.style.setProperty('--tw-dur', (2.2 + Math.random() * 2.8).toFixed(1) + 's');
+      s.style.setProperty('--tw-delay', (-Math.random() * 5).toFixed(1) + 's');
+      s.style.setProperty('--tw-op', (glint ? 1 : 0.7 + Math.random() * 0.3).toFixed(2));
+      if (reduce) s.style.animation = 'none';
+      sf.appendChild(s);
+    }
+  })();
+
+  // Role code form
+  const form = document.getElementById('code-form');
+  const input = document.getElementById('code');
+  const error = document.getElementById('error');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = input.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (code.length < 4) { error.textContent = 'Check your code and try again.'; return; }
+    location.href = 'role.html#' + encodeURIComponent(code);
+  });
+</script>
+</body>
+</html>
