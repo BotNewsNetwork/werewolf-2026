@@ -172,3 +172,5 @@ a{color:var(--gold)}
 .spark{position:fixed;border-radius:50%;z-index:61;pointer-events:none;box-shadow:0 0 10px 2px currentColor;animation:sparkFly var(--d,1.4s) cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes sparkFly{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.15);opacity:0}}
 @media (prefers-reduced-motion: reduce){.flash,.spark{display:none}.welcome,.reveal-anim{animation:none}}
+.role-card .role-kicker{margin:0 0 4px;color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;opacity:.92}
+.role-card .role-name{margin:0 0 10px}
